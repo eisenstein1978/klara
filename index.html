@@ -1,0 +1,166 @@
+<!doctype html>
+<html lang="pl">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#315c52">
+  <meta name="description" content="KLARA – spokojne wsparcie każdego dnia">
+  <link rel="manifest" href="manifest.webmanifest">
+  <link rel="icon" href="icons/klara-192.png">
+  <title>KLARA – blisko człowieka</title>
+  <style>
+    :root{--green:#315c52;--green2:#e8f1ed;--ink:#24332f;--muted:#53635e;--cream:#fbfaf6;--white:#fff;--line:#dce5df;--gold:#f3e7c8}
+    *{box-sizing:border-box}
+    body{margin:0;background:var(--cream);color:var(--ink);font-family:system-ui,-apple-system,"Segoe UI",sans-serif;font-size:18px;line-height:1.45}
+    button,input{font:inherit}
+    .app{max-width:620px;margin:0 auto;min-height:100vh;padding:env(safe-area-inset-top) 18px calc(24px + env(safe-area-inset-bottom))}
+    header{padding:22px 4px 14px;display:flex;align-items:center;justify-content:space-between;gap:12px}
+    .brand{display:flex;align-items:center;gap:12px}
+    .logo{width:54px;height:54px;border-radius:18px;background:var(--green);color:white;display:grid;place-items:center;font-size:29px;font-weight:700}
+    h1{font-size:27px;margin:0;color:var(--green);letter-spacing:.2px}
+    .tag{font-size:13px;color:var(--muted);margin-top:2px}
+    .date{font-size:15px;color:var(--muted);text-align:right}
+    .welcome{background:var(--green2);border-radius:24px;padding:20px;margin:10px 0 18px}
+    .welcome h2{font-size:24px;margin:0 0 7px}
+    .welcome p{margin:0;color:#3f514b}
+    .section-title{font-size:20px;margin:22px 2px 10px}
+    .grid{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+    .tile{border:1px solid var(--line);background:var(--white);border-radius:20px;min-height:118px;padding:16px 13px;text-align:left;color:var(--ink);box-shadow:0 2px 8px #1e3c3210}
+    .tile:active,.primary:active{transform:scale(.985)}
+    .tile .emoji{font-size:30px;display:block;margin-bottom:7px}
+    .tile strong{font-size:18px;display:block}
+    .tile small{display:block;color:var(--muted);font-size:14px;margin-top:3px}
+    .primary{border:0;border-radius:18px;background:var(--green);color:#fff;padding:16px 20px;width:100%;font-weight:650;min-height:58px}
+    .secondary{border:1px solid var(--green);background:#fff;color:var(--green);border-radius:16px;padding:13px 16px;min-height:52px;font-weight:600}
+    .panel{background:#fff;border:1px solid var(--line);border-radius:20px;padding:17px;margin-top:12px}
+    .panel h3{margin:0 0 10px;font-size:19px}
+    .item{display:flex;gap:12px;align-items:flex-start;padding:11px 0;border-top:1px solid #edf1ed}
+    .item:first-of-type{border-top:0}
+    .time{font-weight:700;color:var(--green);min-width:64px}
+    .item p{margin:0}
+    .hint{font-size:14px;color:var(--muted)}
+    .voice-row{display:flex;gap:10px;margin-top:12px}
+    .voice-row button{flex:1}
+    .view{display:none}
+    .view.active{display:block}
+    .back{border:0;background:transparent;color:var(--green);font-weight:700;padding:8px 0;margin:6px 0}
+    .bigtext{font-size:23px}
+    .choice{width:100%;text-align:left;background:#fff;border:1px solid var(--line);border-radius:16px;padding:15px;margin:7px 0;min-height:56px}
+    label{display:block;font-weight:600;margin:12px 0 5px}
+    input{width:100%;padding:14px;border:1px solid #b8c9c0;border-radius:12px;background:#fff}
+    footer{text-align:center;color:var(--muted);font-size:13px;padding:24px 8px}
+    .notice{background:#fff7e6;border:1px solid #ead9ac;border-radius:15px;padding:13px;font-size:14px;margin-top:15px}
+    @media(min-width:560px){.app{padding-left:26px;padding-right:26px}}
+  </style>
+</head>
+<body>
+<div class="app">
+  <header>
+    <div class="brand"><div class="logo">K</div><div><h1>KLARA</h1><div class="tag">Blisko człowieka, każdego dnia</div></div></div>
+    <div class="date" id="today"></div>
+  </header>
+  <main>
+    <section id="home" class="view active">
+      <div class="welcome">
+        <h2>Dzień dobry!</h2>
+        <p>Jestem Klara. Możemy spokojnie porozmawiać albo sprawdzić, co dziś przed nami.</p>
+        <div class="voice-row">
+          <button class="primary" id="speakWelcome">🔊 Posłuchaj</button>
+          <button class="secondary" id="stopSpeech">Zatrzymaj</button>
+        </div>
+      </div>
+      <div class="section-title">W czym mogę pomóc?</div>
+      <div class="grid">
+        <button class="tile" data-view="day"><span class="emoji">📅</span><strong>Mój dzień</strong><small>Plan i przypomnienia</small></button>
+        <button class="tile" data-view="talk"><span class="emoji">💬</span><strong>Porozmawiajmy</strong><small>Spokojna rozmowa</small></button>
+        <button class="tile" data-view="memories"><span class="emoji">🌷</span><strong>Miłe wspomnienia</strong><small>Tematy do rozmowy</small></button>
+        <button class="tile" data-view="help"><span class="emoji">🤝</span><strong>Potrzebuję pomocy</strong><small>Kontakt i bezpieczeństwo</small></button>
+      </div>
+      <div class="panel">
+        <h3>Mała myśl na dziś</h3>
+        <p id="thought" class="bigtext">Każdy dzień może przynieść coś dobrego. Nie musimy się spieszyć.</p>
+        <button class="secondary" id="newThought">Inna myśl</button>
+      </div>
+    </section>
+    <section id="day" class="view">
+      <button class="back" data-view="home">← Wróć</button>
+      <h2 class="section-title">Mój dzień</h2>
+      <p>Oto przykładowy plan. Rodzina może go później dostosować do Twoich ustaleń.</p>
+      <div class="panel">
+        <div class="item"><span class="time">Rano</span><p>Spokojne śniadanie i chwila odpoczynku.</p></div>
+        <div class="item"><span class="time">10:00</span><p>Krótki spacer lub trochę ruchu, jeśli masz ochotę.</p></div>
+        <div class="item"><span class="time">Południe</span><p>Obiad i odpoczynek.</p></div>
+        <div class="item"><span class="time">Po południu</span><p>Rozmowa z bliskimi albo ulubione zajęcie.</p></div>
+      </div>
+      <p class="hint">To przykładowy plan demonstracyjny, a nie aktywne alarmy. W tej wersji aplikacja nie wysyła powiadomień w tle.</p>
+    </section>
+    <section id="talk" class="view">
+      <button class="back" data-view="home">← Wróć</button>
+      <h2 class="section-title">Porozmawiajmy</h2>
+      <div class="welcome"><p class="bigtext" id="talkPrompt">O czym masz dziś ochotę porozmawiać?</p></div>
+      <button class="choice" data-prompt="Jakie miejsce z dawnych lat miło wspominasz?">🏡 O dawnych czasach</button>
+      <button class="choice" data-prompt="Jaka muzyka sprawia Ci przyjemność?">🎵 O muzyce</button>
+      <button class="choice" data-prompt="Co lubisz robić w wolnym czasie?">🌿 O zainteresowaniach</button>
+      <button class="choice" data-prompt="Możemy po prostu chwilę spokojnie porozmawiać.">☕ O wszystkim i o niczym</button>
+      <div class="voice-row"><button class="primary" id="readPrompt">🔊 Przeczytaj</button><button class="secondary" id="nextPrompt">Nowy temat</button></div>
+      <p class="hint">Wersja demonstracyjna pokazuje tematy rozmów. Nie prowadzi jeszcze rozmowy z modelem AI.</p>
+    </section>
+    <section id="memories" class="view">
+      <button class="back" data-view="home">← Wróć</button>
+      <h2 class="section-title">Miłe wspomnienia</h2>
+      <p>Możemy wracać do przyjemnych chwil. Nie ma pośpiechu.</p>
+      <div class="panel">
+        <h3>Wybierz temat</h3>
+        <button class="choice" data-prompt="Jak wyglądały święta w Twoim rodzinnym domu?">🎄 Święta i rodzinne zwyczaje</button>
+        <button class="choice" data-prompt="Jakie potrawy lubiłaś lub lubiłeś przygotowywać?">🍲 Smaki dzieciństwa</button>
+        <button class="choice" data-prompt="Czy pamiętasz swoją pierwszą pracę?">🧰 Dawna praca</button>
+        <button class="choice" data-prompt="Jakie piosenki lubiłaś lub lubiłeś kiedyś śpiewać?">🎶 Piosenki z dawnych lat</button>
+      </div>
+      <button class="primary" id="readMemory">🔊 Przeczytaj temat</button>
+    </section>
+    <section id="help" class="view">
+      <button class="back" data-view="home">← Wróć</button>
+      <h2 class="section-title">Potrzebuję pomocy</h2>
+      <div class="panel">
+        <h3>Kontakt z bliską osobą</h3>
+        <p>Wpisz numer telefonu zaufanej osoby, aby przygotować przycisk połączenia.</p>
+        <label for="familyPhone">Numer telefonu</label>
+        <input id="familyPhone" type="tel" inputmode="tel" placeholder="np. 500 000 000">
+        <button class="primary" id="savePhone" style="margin-top:12px">Zapisz numer na tym urządzeniu</button>
+        <button class="secondary" id="callFamily" style="margin-top:10px;width:100%">📞 Zadzwoń do bliskiej osoby</button>
+        <p class="hint">Numer jest przechowywany lokalnie w przeglądarce tego urządzenia. Połączenie wymaga potwierdzenia w telefonie.</p>
+      </div>
+      <div class="notice"><strong>W nagłym zagrożeniu życia lub zdrowia</strong><br>Dzwoń pod numer alarmowy 112. KLARA nie zastępuje pomocy ratunkowej ani opieki człowieka.</div>
+    </section>
+  </main>
+  <footer>KLARA – prototyp demonstracyjny 0.1<br>Pomagać, nie wyręczać. Wspierać, nie kontrolować.</footer>
+</div>
+<script>
+  const $ = s => document.querySelector(s);
+  const views = [...document.querySelectorAll('.view')];
+  function show(id){views.forEach(v=>v.classList.toggle('active',v.id===id)); window.scrollTo(0,0);}
+  document.querySelectorAll('[data-view]').forEach(b=>b.addEventListener('click',()=>show(b.dataset.view)));
+  const date = new Date();
+  $('#today').textContent = date.toLocaleDateString('pl-PL',{weekday:'long',day:'numeric',month:'long'});
+  function say(text){
+    if(!('speechSynthesis' in window)){alert('Odczyt głosowy nie jest obsługiwany w tej przeglądarce.');return;}
+    speechSynthesis.cancel();
+    const u = new SpeechSynthesisUtterance(text); u.lang='pl-PL'; u.rate=.88; u.pitch=1;
+    const voices=speechSynthesis.getVoices(); const pl=voices.find(v=>v.lang && v.lang.toLowerCase().startsWith('pl')); if(pl)u.voice=pl;
+    speechSynthesis.speak(u);
+  }
+  $('#speakWelcome').onclick=()=>say('Dzień dobry! Jestem Klara. Możemy spokojnie porozmawiać albo sprawdzić, co dziś przed nami.');
+  $('#stopSpeech').onclick=()=>speechSynthesis.cancel();
+  const thoughts=['Każdy dzień może przynieść coś dobrego. Nie musimy się spieszyć.','Miło jest znaleźć chwilę na odpoczynek.','Małe przyjemności też są ważne.','Dobrze jest robić rzeczy we własnym tempie.'];
+  $('#newThought').onclick=()=>{let t=thoughts[Math.floor(Math.random()*thoughts.length)];$('#thought').textContent=t;say(t);};
+  document.querySelectorAll('[data-prompt]').forEach(b=>b.onclick=()=>{$('#talkPrompt').textContent=b.dataset.prompt;show('talk');say(b.dataset.prompt);});
+  $('#readPrompt').onclick=()=>say($('#talkPrompt').textContent);
+  $('#nextPrompt').onclick=()=>{const p=['Co lubisz robić w słoneczny dzień?','Jaką porę roku lubisz najbardziej?','Czy jest jakieś miejsce, do którego miło wracać?'];const t=p[Math.floor(Math.random()*p.length)];$('#talkPrompt').textContent=t;say(t);};
+  $('#readMemory').onclick=()=>say('Wybierz temat, który jest dla Ciebie miły. Możemy rozmawiać o świętach, smakach dzieciństwa, dawnej pracy albo piosenkach.');
+  const phone=$('#familyPhone'); phone.value=localStorage.getItem('klara_family_phone')||'';
+  $('#savePhone').onclick=()=>{const p=phone.value.trim();if(!p){alert('Wpisz numer telefonu.');return;}localStorage.setItem('klara_family_phone',p);alert('Numer zapisany na tym urządzeniu.');};
+  $('#callFamily').onclick=()=>{const p=localStorage.getItem('klara_family_phone');if(!p){alert('Najpierw wpisz i zapisz numer telefonu.');return;}location.href='tel:'+p.replace(/[^\d+]/g,'');};
+  if('serviceWorker' in navigator && location.protocol.startsWith('http')){window.addEventListener('load',()=>navigator.serviceWorker.register('./sw.js').catch(()=>{}));}
+</script>
+</body>
+</html>
