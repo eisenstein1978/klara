@@ -1,0 +1,14 @@
+{
+  "name": "KLARA – Wirtualna Asystentka Seniora",
+  "short_name": "KLARA",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#fbfaf6",
+  "theme_color": "#315c52",
+  "description": "Spokojne wsparcie seniora każdego dnia.",
+  "icons": [
+    {"src":"icons/klara-192.png","sizes":"192x192","type":"image/png","purpose":"any"},
+    {"src":"icons/klara-512.png","sizes":"512x512","type":"image/png","purpose":"any"}
+  ]
+}
